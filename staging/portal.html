@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بوابة أولياء الأمور | Math Wiz Aya</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='15' fill='%23ffd54a'/%3E%3Ctext x='26' y='37' text-anchor='middle' font-size='34' font-weight='800' fill='%232b1a7a' font-family='Georgia,serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box;margin:0}
 body{font-family:"Noto Sans Arabic","Noto Naskh Arabic",system-ui,Arial,sans-serif;color:#1b1340;background:#fbf9ff;min-height:100vh}
 .top{background:linear-gradient(135deg,#2b1a7a,#6b3df0 60%,#ff6fb1);color:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -68,7 +68,7 @@ function authView(mode){
   mode=mode||"login";
   app.innerHTML=`<div class="auth"><div class="tabs"><button id="tl" class="${mode==="login"?"on":""}">تسجيل الدخول</button><button id="tr" class="${mode==="reg"?"on":""}">حساب ولي أمر جديد</button></div><div class="card" id="box">
   ${mode==="login"?`<h1>أهلاً بيك</h1><label>الإيميل</label><input id="em" type="email" dir="ltr" autocomplete="email"><label>كلمة السر</label><input id="pw" type="password" dir="ltr" autocomplete="current-password"><p style="margin-top:16px"><button id="go">دخول</button></p>`
-  :`<h1>سجّل كولي أمر</h1><label>اسم ولي الأمر</label><input id="fn" autocomplete="name"><label>رقم الموبايل (واتساب)</label><input id="ph" type="tel" dir="ltr"><label>اسم ابنك / بنتك بالكامل</label><input id="cn"><label>الإيميل</label><input id="em" type="email" dir="ltr" autocomplete="email"><label>كلمة السر (6 على الأقل)</label><input id="pw" type="password" dir="ltr" autocomplete="new-password"><p class="hint">بعد التسجيل ميس آية هتربط حسابك بابنك، وبعدها تشوف نتايجه ومستواه هو بس.</p><p style="margin-top:16px"><button id="go">إنشاء الحساب</button></p>`}
+  :`<h1>تسجيل حساب ولي أمر</h1><label>اسم ولي الأمر</label><input id="fn" autocomplete="name"><label>رقم الموبايل (واتساب)</label><input id="ph" type="tel" dir="ltr"><label>اسم ابنك / بنتك بالكامل</label><input id="cn"><label>الإيميل</label><input id="em" type="email" dir="ltr" autocomplete="email"><label>كلمة السر (6 على الأقل)</label><input id="pw" type="password" dir="ltr" autocomplete="new-password"><p class="hint">بعد التسجيل ميس آية هتربط حسابك بابنك، وبعدها تشوف نتايجه ومستواه هو بس.</p><p style="margin-top:16px"><button id="go">إنشاء الحساب</button></p>`}
   </div></div>`;
   $("tl").onclick=()=>authView("login");$("tr").onclick=()=>authView("reg");
   $("go").onclick=async()=>{
@@ -84,7 +84,7 @@ function authView(mode){
     }
     $("go").disabled=false;
     if(r.error)return flash(box,errTxt(r.error),"err");
-    if(!r.data.session)return flash(box,"تم إنشاء الحساب، سجّل الدخول.","info");
+    if(!r.data.session)return flash(box,"تم إنشاء الحساب، سجل الدخول.","info");
     me=r.data.user;const {data}=await sb.from("profiles").select("*").eq("id",me.id).single();profile=data;draw();
   };
 }
@@ -128,7 +128,7 @@ function rowsEditor(el,table,cols,rows,defaults,after,order){
     return `<input data-k="${c.k}" type="${c.t||"text"}" ${c.t==="number"?'step="any" dir="ltr"':""} ${c.dir?'dir="ltr"':""} value="${esc(v)}">`;
   };
   const line=(r,isNew)=>`<div class="row" data-id="${r?r.id:""}">${cols.map(c=>`<div><label>${c.l}</label>${inp(c,r?r[c.k]:(defaults[c.k]!==undefined?defaults[c.k]:""))}</div>`).join("")}<div class="acts"><button data-a="save">${isNew?"إضافة":"حفظ"}</button>${isNew?"":'<button class="danger" data-a="del">حذف</button>'}</div></div>`;
-  el.innerHTML=`<div id="rows">${rows.map(r=>line(r)).join("")||'<p class="hint">لسه مفيش بيانات.</p>'}</div><h3 style="margin:18px 0 8px">إضافة جديد</h3>${line(null,true)}`;
+  el.innerHTML=`<div id="rows">${rows.map(r=>line(r)).join("")||'<p class="hint">لسه مفيش بيانات.</p>'}</div><h3 style="margin:18px 0 8px">إضافة جديدة</h3>${line(null,true)}`;
   el.querySelectorAll(".row").forEach(row=>{
     row.querySelector('[data-a="save"]').onclick=async()=>{
       const obj={};
@@ -156,7 +156,7 @@ async function tabStudents(){
   $("ss").onchange=e=>{selStudent=e.target.value;loadRes()};
   loadRes();
   async function loadRes(){
-    if(!selStudent){$("re").innerHTML='<p class="hint">أضيفي طالب الأول.</p>';return}
+    if(!selStudent){$("re").innerHTML='<p class="hint">أضيفي أول طالب.</p>';return}
     const {data}=await sb.from("results").select("*").eq("student_id",selStudent).order("taken_on",{ascending:false});
     rowsEditor($("re"),"results",[{k:"topic",l:"الموضوع / الاختبار"},{k:"score",l:"الدرجة",t:"number"},{k:"max_score",l:"من",t:"number"},{k:"taken_on",l:"التاريخ",t:"date"},{k:"note",l:"ملاحظة"}],data||[],{max_score:100,taken_on:new Date().toISOString().slice(0,10),__fixed:{student_id:selStudent}},loadRes);
   }
@@ -166,7 +166,7 @@ async function tabParents(){
   const [p,s,l]=await Promise.all([sb.from("profiles").select("*").eq("role","parent").order("created_at",{ascending:false}),sb.from("students").select("id,name").order("name"),sb.from("parent_students").select("*")]);
   if(p.error)return flash(el,errTxt(p.error),"err");
   const sn=Object.fromEntries((s.data||[]).map(x=>[x.id,x.name]));
-  el.innerHTML=`<div class="card"><p class="hint" style="margin:0 0 12px">أي ولي أمر جديد بيسجّل بنفسه، وميشوفش أي بيانات لحد ما تربطيه بابنه هنا. اختاري الطالب واضغطي ربط.</p>${(p.data||[]).map(x=>{const mine=(l.data||[]).filter(k=>k.parent_id===x.id);return `<div class="row" data-p="${x.id}"><div><b>${esc(x.full_name||"-")}</b><br><span dir="ltr" class="hint">${esc(x.email||"")} ${esc(x.phone||"")}</span><br><span class="hint">الابن المطلوب: ${esc(x.child_name||"-")}</span></div><div>${mine.length?mine.map(k=>`<span class="chip">${esc(sn[k.student_id]||"?")}<button data-un="${k.student_id}" title="فك الربط">×</button></span>`).join(""):'<span class="chip" style="background:#fff4cc;color:#6b5200">غير مربوط</span>'}</div><div class="acts"><select>${(s.data||[]).map(y=>`<option value="${y.id}">${esc(y.name)}</option>`).join("")}</select><button data-link>ربط</button></div></div>`}).join("")||'<p class="hint">لسه مفيش أولياء أمور مسجلين.</p>'}</div>`;
+  el.innerHTML=`<div class="card"><p class="hint" style="margin:0 0 12px">أي ولي أمر جديد بيسجل بنفسه، وميشوفش أي بيانات لحد ما تربطيه بابنه هنا. اختاري الطالب واضغطي ربط.</p>${(p.data||[]).map(x=>{const mine=(l.data||[]).filter(k=>k.parent_id===x.id);return `<div class="row" data-p="${x.id}"><div><b>${esc(x.full_name||"-")}</b><br><span dir="ltr" class="hint">${esc(x.email||"")} ${esc(x.phone||"")}</span><br><span class="hint">الابن المطلوب: ${esc(x.child_name||"-")}</span></div><div>${mine.length?mine.map(k=>`<span class="chip">${esc(sn[k.student_id]||"?")}<button data-un="${k.student_id}" title="فك الربط">×</button></span>`).join(""):'<span class="chip" style="background:#fff4cc;color:#6b5200">غير مربوط</span>'}</div><div class="acts"><select>${(s.data||[]).map(y=>`<option value="${y.id}">${esc(y.name)}</option>`).join("")}</select><button data-link>ربط</button></div></div>`}).join("")||'<p class="hint">لسه مفيش أولياء أمور مسجلين.</p>'}</div>`;
   el.querySelectorAll("[data-p]").forEach(row=>{
     const pid=row.dataset.p;
     row.querySelector("[data-link]").onclick=async()=>{const sid=row.querySelector("select").value;if(!sid)return;const r=await sb.from("parent_students").upsert({parent_id:pid,student_id:sid});if(r.error)return flash(el,errTxt(r.error),"err");tabParents()};
