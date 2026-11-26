@@ -6,6 +6,10 @@ body{font-family:"Noto Sans Arabic","Noto Naskh Arabic",system-ui,Arial,sans-ser
 .hero{background:linear-gradient(135deg,#2b1a7a,#6b3df0 60%,#ff6fb1);color:#fff;padding:28px 8% 90px;position:relative;overflow:hidden}
 nav{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 nav a{color:#fff;text-decoration:none;margin-right:22px;font-weight:500;opacity:.9}
+nav>div:last-child{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+nav>div:last-child a{margin:0;opacity:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);font-size:15px;font-weight:700;transition:background .2s,color .2s,transform .2s}
+nav>div:last-child a:hover,nav>div:last-child a:active,nav>div:last-child a:focus{background:#ffd54a;color:#2b1a7a;border-color:#ffd54a;transform:translateY(-2px)}
+@media(max-width:800px){nav>div:last-child{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}nav>div:last-child a{padding:0 8px;font-size:14px}nav>div:last-child a:last-child{grid-column:1/-1}}
 .logo{font-size:40px;direction:ltr;display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.logo svg{width:58px;height:58px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}.logo b{color:#ffd54a}
 .tag{display:inline-block;margin-top:50px;background:rgba(255,255,255,.18);padding:6px 16px;border-radius:30px;font-size:15px}
 .hero h1{font-size:50px;line-height:1.3;margin:16px 0 16px;max-width:600px}
