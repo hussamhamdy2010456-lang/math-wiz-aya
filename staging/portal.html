@@ -59,7 +59,7 @@ async function init(){
 function draw(){
   $("who").innerHTML=me?`<span>${esc(profile&&profile.full_name||me.email)}</span>${profile&&profile.role==="admin"?'<span class="badge">ميس آية · أدمن</span>':""}<button class="sec" id="out">خروج</button>`:"";
   if(me)$("out").onclick=async()=>{await sb.auth.signOut()};
-  if(!me)return authView();
+  if(!me)return authView(location.hash==="#register"?"reg":"login");
   if(profile&&profile.role==="admin")return adminView();
   parentView();
 }
